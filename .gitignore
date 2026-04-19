@@ -1,0 +1,17 @@
+# Ignore everything by default
+*
+
+# Keep repo essentials
+!.gitignore
+!README.md
+
+# Keep plugin manifest
+!.claude-plugin/
+!.claude-plugin/**
+
+# Keep skill
+!skills/
+!skills/**
+
+# Keep ICM paper
+!Interpretable Context Methdology.md

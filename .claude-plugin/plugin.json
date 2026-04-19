@@ -1,0 +1,9 @@
+{
+  "name": "icm-workspace-architect",
+  "version": "1.0.0",
+  "description": "Transforms any sequential workflow into a staged, observable AI pipeline using the Interpretable Context Methodology (ICM) and Model Workspace Protocol (MWP).",
+  "author": {
+    "name": "Jake Van Clief"
+  },
+  "skills": ["./skills/"]
+}
