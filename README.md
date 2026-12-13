@@ -96,7 +96,7 @@ The folder structure replaces the framework. One agent reads different context a
 
 For workflows that are sequential, reviewable, and repeatable — this gives you full pipeline capability with no framework to learn, no server to maintain, and no developer needed for day-to-day operation.
 
-The research behind this approach traces back to Unix pipeline design (McIlroy, 1978), multi-pass compiler theory, and context engineering principles articulated by Karpathy (2025) and the LangChain team. The full paper is available in the [MWP repository](https://github.com/RinDig/Model-Workspace-Protocol-MWP-).
+The research behind this approach traces back to Unix pipeline design (McIlroy, 1978), multi-pass compiler theory, and context engineering principles articulated by Karpathy (2025) and the LangChain team. The full paper — **Interpretable Context Methodology: Folder Structure as Agent Architecture**, Van Clief & McDermott, [arXiv:2603.16021v2](https://arxiv.org/abs/2603.16021v2) — is included in this repo as [`Interpretable-Context-Methodology.md`](./Interpretable-Context-Methodology.md). Earlier drafts called the same method Model Workspace Protocol (MWP).
 
 ---
 
