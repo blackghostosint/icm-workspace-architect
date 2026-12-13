@@ -52,6 +52,7 @@ Design the full folder tree before creating any files. Present it as a tree diag
 ```
 workspace/
 ├── CLAUDE.md                  ← Layer 0: identity + routing table
+├── AGENTS.md                  ← one-line pointer to CLAUDE.md (other harnesses)
 ├── CONTEXT.md                 ← Layer 1: workspace-level overview
 ├── stages/
 │   ├── 01_[stage-name]/
@@ -126,6 +127,11 @@ After the user approves the tree and contracts, **physically create everything**
 
 1. Create all folders in the tree (stages, references, output, _config, shared, setup).
 2. Write `CLAUDE.md` (Layer 0) — under 50 lines, identity block + routing table + naming conventions.
+   Also write `AGENTS.md` as a **one-line pointer** (`Read CLAUDE.md first.`) so any agent
+   looking for that name reaches the same map. Never duplicate the routing map into a
+   second entry file: one home per fact, and two copies drift. To make `AGENTS.md` the
+   primary entry instead (Codex, Gemini CLI), invert the pointer — put the map in
+   `AGENTS.md` and have `CLAUDE.md` hold `@AGENTS.md`.
 3. Write workspace `CONTEXT.md` (Layer 1) — what this workspace is, its stages, shared resources.
 4. Write each stage `CONTEXT.md` (Layer 2) — using the four-section contract
    template from Phase 4 (Inputs, Process, Outputs, **Check**).
@@ -160,6 +166,7 @@ Before handing off, audit the workspace against all known failure modes:
 - [ ] Routing table is present (Task → Go to → Read)
 - [ ] Naming conventions are defined
 - [ ] No project context or style content is buried in `CLAUDE.md` (it routes, it doesn't describe)
+- [ ] `AGENTS.md` exists as a one-line pointer; the routing map has exactly one home
 
 **Structure checks:**
 - [ ] 2–3 stages maximum for a first workspace (can always add more after real use)
@@ -190,3 +197,5 @@ Before handing off, audit the workspace against all known failure modes:
 - After creating files, tell the user: **edit the `output/` files between stages to steer the AI** — that is the human-in-the-loop mechanism.
 - Remind the user that `CONTEXT.md` files are living documents — update them as the project evolves, not just on day one.
 - The first workspace should be minimal. Real use will reveal what is missing. Over-building before first use is the most common mistake.
+- The workspace must survive the harness: a fresh model in any agent reads the entry
+  file, then a pointer, then the stage contract. Never keep two copies of the map.
