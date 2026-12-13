@@ -19,10 +19,11 @@ A layered folder structure where Claude reads only what it needs, at the stage i
 ```text
 workspace/
 ├── CLAUDE.md              # Routing table — tells Claude where to go
+├── AGENTS.md              # One-line pointer to CLAUDE.md (other harnesses)
 ├── CONTEXT.md             # Workspace overview
 ├── stages/
 │   ├── 01_research/
-│   │   ├── CONTEXT.md     # Stage contract: Inputs → Process → Outputs
+│   │   ├── CONTEXT.md     # Stage contract: Inputs → Process → Outputs → Check
 │   │   ├── references/    # Stable rules and guidelines (Layer 3)
 │   │   └── output/        # ← Human edits here before next stage runs
 │   ├── 02_script/
@@ -39,7 +40,7 @@ workspace/
     └── questionnaire.md   # One-time onboarding form
 ```
 
-Each `output/` folder is an edit surface. Claude writes to it. You review it, edit it if needed, then run the next stage. That's the whole system.
+Each `output/` folder is an edit surface. Claude writes to it. You review it, edit it if needed, then run the next stage. The stage's `## Check` names what gets verified there; a check that isn't a person writes `check.md` beside the output with `pass` or `fail: <why>` on the first line, and a fail stops the run at that stage. That's the whole system.
 
 ---
 
@@ -66,8 +67,9 @@ Claude will ask you three questions before creating anything — your Product, y
 | File | Purpose |
 | --- | --- |
 | `CLAUDE.md` | Layer 0 — routing table, under 50 lines, no project content buried in it |
+| `AGENTS.md` | One-line pointer to `CLAUDE.md` so any harness reaches the same map |
 | `CONTEXT.md` | Layer 1 — workspace overview with stage map |
-| `stages/0N_name/CONTEXT.md` | Layer 2 — stage contract (Inputs / Process / Outputs) |
+| `stages/0N_name/CONTEXT.md` | Layer 2 — stage contract (Inputs / Process / Outputs / **Check**) |
 | `stages/0N_name/references/` | Layer 3 — stable rules the model internalizes as constraints |
 | `stages/0N_name/output/` | Layer 4 — working artifacts, the human edit surface |
 | `_config/` | Global Layer 3 (voice guide, brand, conventions) |
@@ -90,11 +92,11 @@ Pick the closest one, or describe your own. The skill adapts the folder structur
 
 ## Why It Works
 
-The folder structure replaces the framework. One agent reads different context at each stage rather than multiple agents coordinating through code. Local scripts handle anything mechanical. Every intermediate output is a file you can open, read, and edit.
+The folder structure replaces the framework. One agent reads different context at each stage rather than multiple agents coordinating through code. The `AGENTS.md` pointer means switching harnesses needs no edit to the workspace — the folder survives the model. Local scripts handle anything mechanical. Every intermediate output is a file you can open, read, and edit.
 
 For workflows that are sequential, reviewable, and repeatable — this gives you full pipeline capability with no framework to learn, no server to maintain, and no developer needed for day-to-day operation.
 
-The research behind this approach traces back to Unix pipeline design (McIlroy, 1978), multi-pass compiler theory, and context engineering principles articulated by Karpathy (2025) and the LangChain team. The full paper is available in the [MWP repository](https://github.com/RinDig/Model-Workspace-Protocol-MWP-).
+The research behind this approach traces back to Unix pipeline design (McIlroy, 1978), multi-pass compiler theory, and context engineering principles articulated by Karpathy (2025) and the LangChain team. The full paper — **Interpretable Context Methodology: Folder Structure as Agent Architecture**, Van Clief & McDermott, [arXiv:2603.16021v2](https://arxiv.org/abs/2603.16021v2) — is included in this repo as [`Interpretable-Context-Methodology.md`](./Interpretable-Context-Methodology.md). Earlier drafts called the same method Model Workspace Protocol (MWP).
 
 ---
 
