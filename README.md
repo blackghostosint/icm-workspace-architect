@@ -22,7 +22,7 @@ workspace/
 ├── CONTEXT.md             # Workspace overview
 ├── stages/
 │   ├── 01_research/
-│   │   ├── CONTEXT.md     # Stage contract: Inputs → Process → Outputs
+│   │   ├── CONTEXT.md     # Stage contract: Inputs → Process → Outputs → Check
 │   │   ├── references/    # Stable rules and guidelines (Layer 3)
 │   │   └── output/        # ← Human edits here before next stage runs
 │   ├── 02_script/
@@ -39,7 +39,7 @@ workspace/
     └── questionnaire.md   # One-time onboarding form
 ```
 
-Each `output/` folder is an edit surface. Claude writes to it. You review it, edit it if needed, then run the next stage. That's the whole system.
+Each `output/` folder is an edit surface. Claude writes to it. You review it, edit it if needed, then run the next stage. The stage's `## Check` names what gets verified there; a check that isn't a person writes `check.md` beside the output with `pass` or `fail: <why>` on the first line, and a fail stops the run at that stage. That's the whole system.
 
 ---
 
@@ -67,7 +67,7 @@ Claude will ask you three questions before creating anything — your Product, y
 | --- | --- |
 | `CLAUDE.md` | Layer 0 — routing table, under 50 lines, no project content buried in it |
 | `CONTEXT.md` | Layer 1 — workspace overview with stage map |
-| `stages/0N_name/CONTEXT.md` | Layer 2 — stage contract (Inputs / Process / Outputs) |
+| `stages/0N_name/CONTEXT.md` | Layer 2 — stage contract (Inputs / Process / Outputs / **Check**) |
 | `stages/0N_name/references/` | Layer 3 — stable rules the model internalizes as constraints |
 | `stages/0N_name/output/` | Layer 4 — working artifacts, the human edit surface |
 | `_config/` | Global Layer 3 (voice guide, brand, conventions) |

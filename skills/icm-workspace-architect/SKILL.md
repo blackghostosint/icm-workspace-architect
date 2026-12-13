@@ -107,13 +107,28 @@ For every stage, generate a `CONTEXT.md` using this template:
 | :--- | :--- | :--- |
 | [Artifact name] | `output/[slug]-[type].md` | Markdown |
 
+#### ## Check
+A person reads `output/[artifact]` and confirms [the one thing that must survive
+from this stage]. Edit in place; the next stage reads whatever is there.
+
+If the check is a script or a small model rather than a person, write `check.md`
+beside the output, first line `pass` or `fail: <why>`. A `fail` stops the run at
+this stage — the stop is the point.
+
+Four headings, not three: **input / do / output / human check**. The paper (§3.3)
+describes the contract as three parts and the review gate as a boundary between
+stages; this skill writes that gate INTO the contract so it is a file-level stop
+rather than a recommendation. That matches the file-by-file tour in the ICM
+Foundation teaching and the `icm-architect` canon's `## Check` invariant.
+
 ### Phase 5: Build — Create the Files
 After the user approves the tree and contracts, **physically create everything**:
 
 1. Create all folders in the tree (stages, references, output, _config, shared, setup).
 2. Write `CLAUDE.md` (Layer 0) — under 50 lines, identity block + routing table + naming conventions.
 3. Write workspace `CONTEXT.md` (Layer 1) — what this workspace is, its stages, shared resources.
-4. Write each stage `CONTEXT.md` (Layer 2) — using the contract template from Phase 4.
+4. Write each stage `CONTEXT.md` (Layer 2) — using the four-section contract
+   template from Phase 4 (Inputs, Process, Outputs, **Check**).
 5. Write `setup/questionnaire.md` — the onboarding questions a new user must answer before their first run.
 6. Write any starter Layer 3 files the user has defined (e.g., `_config/voice.md` with placeholder content).
 7. Leave all `output/` folders empty — they fill during pipeline execution.
@@ -155,7 +170,11 @@ Before handing off, audit the workspace against all known failure modes:
 **Contract checks:**
 - [ ] Layer 3 (reference) and Layer 4 (working) inputs are explicitly separated in each CONTEXT.md
 - [ ] Context files describe the *work*, not the AI's personality (80% work context, 20% behavioral)
-- [ ] Each stage contract has Inputs, Process, and Outputs sections
+- [ ] Each stage contract has Inputs, Process, Outputs, and **Check** sections
+- [ ] The Check names a specific person, script, or small model and the one thing
+      being verified — never a vague "review"
+- [ ] A check that isn't a person writes `check.md` beside its output (`pass` /
+      `fail: <why>` on the first line); a `fail` stops the run at that stage
 - [ ] Each stage contract produces exactly **one output artifact** — if the Process section describes two distinct transformations (e.g., "validate the idea AND write the script"), split it into two stages
 
 **Common mistake checks (from 3.3):**
